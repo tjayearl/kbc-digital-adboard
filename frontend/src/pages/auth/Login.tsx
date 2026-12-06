@@ -3,12 +3,14 @@ import {
   signInWithEmailAndPassword,
   sendPasswordResetEmail
 } from "firebase/auth";
+import { Eye, EyeOff } from "lucide-react";
 import { auth } from "../../firebase";
 import { usersList } from "../../data/mockData";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -125,14 +127,26 @@ export default function Login() {
         {/* PASSWORD */}
         <div style={styles.field}>
           <label style={styles.label}>Password</label>
-          <input
-            style={styles.input}
-            type="password"
-            placeholder="Enter your password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
+          <div style={styles.passwordWrapper}>
+            <input
+              style={{ ...styles.input, ...styles.passwordInput }}
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              style={styles.eyeButton}
+              onClick={() => setShowPassword((v) => !v)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              title={showPassword ? "Hide password" : "Show password"}
+            >
+              {showPassword ? <EyeOff size={20} /> : <Eye size={20} />}
+            </button>
+          </div>
         </div>
 
         {error && <p style={styles.error}>{error}</p>}
@@ -214,6 +228,31 @@ const styles: any = {
     border: "none",
     fontSize: "16px",
     outline: "none"
+  },
+
+  passwordWrapper: {
+    position: "relative",
+    display: "flex"
+  },
+
+  passwordInput: {
+    width: "100%",
+    paddingRight: "44px",
+    boxSizing: "border-box"
+  },
+
+  eyeButton: {
+    position: "absolute",
+    right: "8px",
+    top: "50%",
+    transform: "translateY(-50%)",
+    background: "none",
+    border: "none",
+    padding: "4px",
+    cursor: "pointer",
+    color: "#1A3E6F",
+    display: "flex",
+    alignItems: "center"
   },
 
   button: {

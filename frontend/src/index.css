@@ -39,3 +39,9 @@ textarea {
     outline-offset: 2px;
   }
 }
+
+/* Hide Edge's built-in password reveal; the login page provides its own toggle */
+input[type="password"]::-ms-reveal,
+input[type="password"]::-ms-clear {
+  display: none;
+}
